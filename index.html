@@ -1,0 +1,193 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>SLC Christmas Appreciation Card Portal</title>
+<meta name="claude:search" content="Christmas appreciation card portal for Supernatural Life Church workers. Visitors enter a name, upload a photo and pick a department to view a personalised card in one of three templates, then download it as a PNG. Includes a demo admin for departments, messages, templates and settings. Burgundy, ivory and gold festive look.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--p:#5a1423;--bg:#2a0610;--iv:#f8f1e3;--go:#d4b06a;--gr:#1f3d2e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 20% 0,#6b1a2c,#2a0610 60%);background-attachment:fixed;color:var(--iv);font:400 16px/1.6 Inter,Arial,sans-serif;min-height:100vh}
+h1,h2,h3,.sf{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.1;margin:0}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;max-width:1150px;margin:auto}
+.brand{letter-spacing:.3em;font-size:12px;font-weight:600;color:var(--go);cursor:pointer;background:none;border:0}
+nav a{color:#e9d9b8;font-size:13px;cursor:pointer;text-decoration:underline}
+main{max-width:1150px;margin:auto;padding:0 24px 60px}.v{display:none;animation:in .5s ease}.v.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:30px 0}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.eyebrow{color:var(--go);letter-spacing:.3em;font-size:12px;font-weight:600}
+h1{font-size:clamp(40px,6vw,72px);margin:14px 0 20px}.lead{color:#e9d9b8;max-width:520px}
+.btn{display:inline-block;background:linear-gradient(135deg,#e6c88a,#c39a4c);color:#3a0a14;border:0;padding:15px 28px;border-radius:40px;font:600 14px Inter;letter-spacing:.14em;cursor:pointer;transition:.25s;box-shadow:0 8px 30px rgba(212,176,106,.25)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(212,176,106,.4)}
+.btn.g{background:rgba(255,255,255,.08);color:var(--iv);box-shadow:none;border:1px solid rgba(212,176,106,.5)}.btn.s{padding:9px 16px;font-size:12px}
+.sec{color:#cdb98f;font-size:14px;margin-top:16px}
+canvas{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.hc{max-width:420px;margin:auto;transform:rotate(2deg);transition:.4s}.hc:hover{transform:rotate(0)}
+.pan{background:rgba(255,255,255,.06);backdrop-filter:blur(14px);border:1px solid rgba(212,176,106,.28);border-radius:20px;padding:28px}
+.fm{max-width:640px;margin:20px auto}label{display:block;font-weight:600;font-size:13px;letter-spacing:.08em;color:var(--go);margin:20px 0 8px}
+input[type=text],select,textarea{width:100%;padding:13px 14px;border-radius:10px;border:1px solid rgba(212,176,106,.4);background:rgba(20,2,6,.55);color:var(--iv);font:inherit}
+select option,select optgroup{background:#2a0610;color:var(--iv)}
+.up{border:2px dashed rgba(212,176,106,.5);border-radius:14px;padding:22px;text-align:center;cursor:pointer}.up:hover{background:rgba(212,176,106,.08)}
+.pv{display:flex;gap:16px;align-items:center}.pv img{width:96px;height:96px;object-fit:cover;object-position:top;border-radius:50%;border:3px solid var(--go)}
+.err{color:#ffb4a8;font-size:13px;min-height:18px;margin-top:6px}.note{font-size:12px;color:#bfa97d;margin-top:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0;justify-content:center}
+.res{display:flex;flex-direction:column;align-items:center;text-align:center}.res canvas{max-width:480px}
+.pill.on{background:var(--go);color:#3a0a14}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tabs .btn{padding:9px 16px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.stat{text-align:center}.stat b{font:700 44px "Playfair Display",serif;color:var(--go);display:block}
+.dp{margin:14px 0}.dp input[type=text],.dp select{padding:8px 10px;font-size:14px}.sr{display:flex;gap:6px;margin:6px 0}
+.x{background:none;border:0;color:#ffb4a8;cursor:pointer;font-size:18px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.g3 canvas{box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:820px){.two{grid-template-columns:1fr}}
+.flake{position:fixed;top:-10px;color:#fff;opacity:.5;pointer-events:none;animation:fall linear infinite;font-size:14px}
+@keyframes fall{to{transform:translateY(110vh) translateX(40px)}}
+@media(prefers-reduced-motion:reduce){.flake{display:none}.v{animation:none}}
+</style></head><body>
+<nav><button class="brand" onclick="show('home')">✦ SUPERNATURAL LIFE CHURCH</button><a onclick="adm('dash')">Admin (demo)</a></nav>
+<main>
+<section class="v on" id="home"><div class="hero"><div>
+<div class="eyebrow" id="hEy"></div><h1>Your service has not gone unnoticed.</h1>
+<p class="lead">This Christmas, we celebrate you. Every moment you've given, every responsibility you've carried and every contribution you've made to this ministry matters. Your Christmas appreciation card is ready.</p>
+<p style="margin:28px 0 0"><button class="btn" onclick="show('form')">VIEW MY CHRISTMAS CARD</button></p>
+<p class="sec">A special appreciation for all you've poured into the house.</p>
+<p><button class="btn g s" onclick="useSample()">Try the sample worker</button></p></div>
+<div class="hc"><canvas id="hero"></canvas></div></div></section>
+
+<section class="v" id="form"><div class="fm pan"><h2 style="font-size:36px">Your card awaits you.</h2>
+<p class="sec">Enter your details below to access your personalised Christmas appreciation card.</p>
+<label>FULL NAME</label><input type="text" id="nm" placeholder="e.g. Grace Adeyemi" maxlength="60"><div class="err" id="e1"></div>
+<label>UPLOAD YOUR PHOTOGRAPH</label>
+<div class="up" id="upz" onclick="$('#fi').click()"><div id="upt">Tap to choose a photo<br><small>JPG, PNG or WEBP · max 8MB · a clear, front-facing photo works best</small></div></div>
+<input type="file" id="fi" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden>
+<div class="pv" id="pv" style="display:none"><img id="pi" alt="Your photo"><div><button class="btn g s" onclick="$('#fi').click()">Replace</button> <button class="btn g s" onclick="rmPhoto()">Remove</button></div></div><div class="err" id="e2"></div>
+<label>SELECT YOUR DEPARTMENT / UNIT</label><input type="text" id="q" placeholder="Search departments or units…"><select id="un" size="7" style="margin-top:8px"></select><div class="err" id="e3"></div>
+<p style="text-align:center;margin-top:20px"><button class="btn" onclick="go()">SHOW ME MY CARD</button></p>
+<p class="note">🔒 Privacy: in this prototype your photograph is processed only in your browser. It is not uploaded or stored on any server.</p></div></section>
+
+<section class="v" id="result"><div class="res"><h2 style="font-size:clamp(30px,5vw,48px)">Your Christmas appreciation card is ready!</h2>
+<p class="sec">Thank you for being part of the Supernatural Life Church family. We celebrate you!</p>
+<div class="row" id="pills"></div><canvas id="cv"></canvas>
+<div class="row"><button class="btn" onclick="dl()">DOWNLOAD MY CARD</button><button class="btn g" onclick="show('form')">Edit My Details</button><button class="btn g" onclick="nextT()">View Another Template</button><button class="btn g" onclick="again()">Start Again</button></div><div class="err" id="e4"></div></div></section>
+
+<section class="v" id="admin"><h2 style="font-size:36px">Admin <small style="font:500 12px Inter;color:var(--go)">DEMO ACCESS · no login in this prototype</small></h2>
+<div class="tabs" id="tabs"></div><div id="ab"></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&"<>]/g,c=>({'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;'}[c]));
+const TN=['Editorial Elegance','Christmas Celebration','Minimal Luxury'];
+const gen=b=>`Your dedication to ${b} has not gone unnoticed. Every moment you've given, every responsibility you've carried and every sacrifice you've made matters to this ministry. Thank you for serving with such a heart. I celebrate you. Merry Christmas!`;
+// ---- central configuration: departments | blurb | sub-units ----
+const D0=[
+['Media Department','the creative and technical work of telling our story','Graphic Design Team;Video Editing Team;Photography Team;Videography Team;Social Media Team;Content Creation Team;Live Streaming Team;Camera Operations Team;Production Team;Audio / Sound Engineering Team;Visual Effects / Motion Graphics Team;Technical Operations Team;Media Coordination Team;Creative Direction Team;Broadcast Team;Media Administration Team'],
+['Worship and Music Department','','Choir;Worship Team;Instrumentalists;Keyboardists;Drummers;Guitarists;Bass Guitarists;Music Directors;Vocalists;Music Coordination Team'],
+['Ushering Department','','Main Auditorium Ushers;First-Time Guests Ushers;Protocol Ushers;Special Events Ushers;Ushering Coordination Team'],
+['Protocol Department','','Pastoral Protocol;Guest Ministers Protocol;VIP Protocol;Events Protocol;Protocol Coordination Team'],
+['Sanctuary and Service Management','keeping the house in order and every service running well','Sanctuary Management;Service Coordination;Seating Arrangement;Service Operations;Auditorium Management'],
+['Prayer Department','','Prayer Team;Intercessory Team;Pre-Service Prayer Team;Prayer Coordination Team'],
+['Evangelism and Outreach','reaching souls and carrying the good news beyond our walls','Evangelism Team;Street Evangelism;Community Outreach;Missions Team;Follow-Up Team'],
+["Children's Ministry",'nurturing the next generation in the things of God',"Children's Church Teachers;Children's Church Assistants;Children's Ministry Coordination;Children's Welfare Team"],
+['Youth and Teenagers Ministry','raising and guiding young people in purpose','Youth Ministry;Teenagers Ministry;Youth Coordination;Youth Mentorship Team'],
+['Technical Department','the technical excellence that makes every service possible','Sound Team;Lighting Team;Power / Electrical Team;Equipment Management;Technical Support'],
+['Welfare Department','caring for people and making them feel loved',"Workers' Welfare;Members' Welfare;Hospitality;Welfare Coordination"],
+['Sanitation and Environment',"keeping God's house clean, safe and welcoming",'Cleaning Team;Environmental Management;Facility Maintenance;Sanitation Coordination'],
+['Administration Department','the order and structure that keep this ministry moving','Church Administration;Secretariat;Documentation;Records Management;Administrative Support'],
+['Finance Department','faithful stewardship of the resources entrusted to us','Accounts;Treasury;Financial Administration;Finance Coordination'],
+['Public Relations and Communications','communicating and representing this ministry with excellence','Public Relations;Communications;Announcements;Guest Relations;Publicity Coordination'],
+['Decoration and Event Planning','making every space and every event beautiful','Decoration Team;Event Planning;Stage Management;Event Coordination;Logistics Team'],
+['Security Department',"keeping God's people and God's house safe",'Security Operations;Access Control;Safety and Emergency Response;Security Coordination'],
+['Transport and Logistics','moving people and resources where they need to be','Transportation;Logistics;Vehicle Management;Movement Coordination'],
+['Discipleship and Membership','helping believers grow and find their place',"New Converts;Discipleship Team;Membership Integration;Bible Study Coordination;Believers' Growth Team"],
+['Other Ministries and Support Teams','serving this house wherever you are needed','Pastoral Support;Counselling Team;Prayer and Counselling Support;Library / Resource Team;Marriage and Family Ministry;Special Projects Team;General Volunteers;Other / Not Listed']];
+const MS={
+'Media Department::Graphic Design Team':"Your creativity has been a blessing to this ministry. Through the beautiful designs you've consistently produced, you've helped communicate our vision and make our work easier. I want you to know that your dedication has not gone unnoticed. I'm grateful for your commitment, and I celebrate the gift God has placed in you. Merry Christmas!",
+'Media Department::Video Editing Team':"Your dedication to telling our stories and preserving the moments that matter has been invaluable. Through your creativity, patience and attention to detail, you've helped us communicate our message more effectively. Thank you for consistently giving your best. Your service is appreciated. Merry Christmas!",
+'Media Department::Photography Team':"Every moment you capture helps preserve the beautiful things God is doing in this house. Your willingness to serve, your attention to detail and your commitment have contributed greatly to this ministry. Thank you for the gift you bring to the team. I celebrate you. Merry Christmas!",
+'Ushering Department':"Your dedication to welcoming God's people and ensuring that everyone feels at home has not gone unnoticed. Every smile, every act of service and every moment you've given to this ministry matters. I'm grateful for your heart of service. Merry Christmas!",
+'Worship and Music Department':"Your commitment to using your gifts to serve God and bless His people has been a beautiful contribution to this ministry. Every rehearsal, every song and every moment of preparation matters. Thank you for continually giving your best. I celebrate you. Merry Christmas!",
+'Protocol Department':"Your commitment to ensuring that things run smoothly and that every detail is properly attended to has not gone unnoticed. Your willingness to serve, your consistency and your dedication make a real difference. Thank you for being dependable. Merry Christmas!",
+'Prayer Department':"Your commitment to standing in the place of prayer and continually lifting this ministry before God is deeply appreciated. Your dedication and consistency are an important part of what we do. Thank you for serving with such a heart. I celebrate you. Merry Christmas!"};
+function fresh(){const M={'*':[gen('this ministry')]};const depts=D0.map(([n,b,s])=>{if(b)M[n]=[gen(b)];return{n,s:s.split(';')}});for(const k in MS)M[k]=[MS[k]];
+ return{church:'SUPERNATURAL LIFE CHURCH',greet:'Merry Christmas!',sign:'With love & gratitude, your Pastors',camp:'Christmas Appreciation 2026',c1:'#5a1423',c2:'#d4b06a',tpl:0,logo:null,depts,M}}
+let C=fresh();try{const s=JSON.parse(localStorage.getItem('slc'));if(s&&s.depts)C=s}catch(e){}
+const save=()=>{try{localStorage.setItem('slc',JSON.stringify(C))}catch(e){}};
+let S={name:'',unit:'',img:null,tpl:0},LOGO=null,SAMP=null;
+const ld=src=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=src});
+if(C.logo)ld(C.logo).then(i=>LOGO=i).catch(()=>{});
+const hash=s=>Math.abs([...s].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7));
+function getMsg(u,n,over){const[d,s]=u.split('::');const a=C.M[u]?.length?C.M[u]:C.M[d]?.length?C.M[d]:C.M['*'];return over||a[hash(n)%a.length]}
+const uLabel=u=>{const[d,s]=u.split('::');return s&&!/^Other/.test(s)?s:d};
+// ---- card renderer (1080x1350) ----
+let FL;const fonts=()=>FL||(FL=Promise.all(['700 60px "Playfair Display"','italic 700 60px "Playfair Display"','italic 400 60px "Playfair Display"','400 30px Inter','500 30px Inter','600 30px Inter'].map(f=>document.fonts.load(f))).catch(()=>{}));
+function wrap(x,t,w){const o=[];let l='';for(const wd of t.split(/\s+/)){const q=l?l+' '+wd:wd;if(x.measureText(q).width>w&&l){o.push(l);l=wd}else l=q}if(l)o.push(l);return o}
+function cover(x,im,X,Y,W,H,fy){const r=Math.max(W/im.width,H/im.height),w=im.width*r,h=im.height*r;x.drawImage(im,X-(w-W)/2,Y-(h-H)*fy,w,h)}
+function star(x,cx,cy,r,col){x.fillStyle=col;x.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,q=i%2?r*.28:r;x.lineTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q)}x.closePath();x.fill()}
+function rr(x,X,Y,W,H,r){x.beginPath();x.roundRect?x.roundRect(X,Y,W,H,r):x.rect(X,Y,W,H)}
+async function draw(cv,t,d){await fonts();cv.width=1080;cv.height=1350;const x=cv.getContext('2d');
+const P=C.c1,G=C.c2,IV='#f8f1e3',GR='#1f3d2e',DG='#8a6a2a',SF='"Playfair Display",Georgia,serif',SN='Inter,Arial,sans-serif',U=uLabel(d.unit).toUpperCase();
+const lg=()=>{if(LOGO)x.drawImage(LOGO,48,40,LOGO.width*64/LOGO.height,64)};
+const cap=(s,X,Y,f,col,al,sp)=>{x.font=f;x.fillStyle=col;x.textAlign=al;x.textBaseline='top';x.letterSpacing=sp+'px';x.fillText(s,X,Y);x.letterSpacing='0px'};
+const nm=(s,X,Y,W,st,col,al)=>{let z=st;x.font='700 '+z+'px '+SF;while(x.measureText(s).width>W&&z>56){z-=2;x.font='700 '+z+'px '+SF}let L=[s];if(x.measureText(s).width>W)L=wrap(x,s,W);x.fillStyle=col;x.textAlign=al;x.textBaseline='top';L.forEach((l,i)=>x.fillText(l,X,Y+i*z*1.12));return Y+L.length*z*1.12};
+const pr=(s,X,Y,W,H,st,col,al)=>{let z=st,L;for(;z>=18;z--){x.font='400 '+z+'px '+SN;L=wrap(x,s,W);if(L.length*z*1.5<=H)break}x.fillStyle=col;x.textAlign=al;x.textBaseline='top';L.forEach((l,i)=>x.fillText(l,X,Y+i*z*1.5));return Y+L.length*z*1.5};
+if(t==0){x.fillStyle=IV;x.fillRect(0,0,1080,1350);x.save();x.beginPath();x.rect(0,0,1080,660);x.clip();cover(x,d.img,0,0,1080,660,.2);
+const g=x.createLinearGradient(0,0,0,660);g.addColorStop(0,'rgba(40,5,12,.8)');g.addColorStop(.25,'rgba(40,5,12,0)');g.addColorStop(.7,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(90,20,35,.6)');x.fillStyle=g;x.fillRect(0,0,1080,660);x.restore();
+lg();cap(C.church,540,58,'600 24px '+SN,IV,'center',7);x.strokeStyle=G;x.lineWidth=3;x.strokeRect(30,30,1020,1290);
+cap(C.camp.toUpperCase(),540,698,'600 22px '+SN,DG,'center',6);let y=nm(d.name,540,736,900,88,P,'center')+8;
+cap(U,540,y,'600 26px '+SN,DG,'center',5);y+=58;x.fillStyle=G;x.fillRect(480,y,120,3);y+=28;pr(d.msg,540,y,860,1210-y,32,'#3a2a2a','center');
+cap(C.greet,540,1232,'italic 700 40px '+SF,P,'center',0);cap(C.sign,540,1282,'500 22px '+SN,'#6b5a4a','center',1)}
+else if(t==1){let g=x.createRadialGradient(540,520,80,540,600,1000);g.addColorStop(0,P);g.addColorStop(1,'#220610');x.fillStyle=g;x.fillRect(0,0,1080,1350);
+let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<110;i++){x.fillStyle='rgba(255,240,210,'+(.12+rnd()*.5)+')';x.beginPath();x.arc(rnd()*1080,rnd()*1350,1+rnd()*3.5,0,7);x.fill()}
+x.strokeStyle='#2f6a4a';x.lineWidth=9;const cv2=[[0,30,270,170,540,40],[540,40,810,170,1080,30]];x.beginPath();cv2.forEach(c=>{x.moveTo(c[0],c[1]);x.quadraticCurveTo(c[2],c[3],c[4],c[5])});x.stroke();
+const cs=[G,'#b3202f',IV];cv2.forEach((c,k)=>{for(let i=1;i<6;i++){const u=i/6,px=(1-u)*(1-u)*c[0]+2*(1-u)*u*c[2]+u*u*c[4],py=(1-u)*(1-u)*c[1]+2*(1-u)*u*c[3]+u*u*c[5];x.fillStyle=cs[(i+k)%3];x.beginPath();x.arc(px,py+14,13,0,7);x.fill()}});
+lg();cap(C.church,540,190,'600 22px '+SN,G,'center',7);cap(C.greet,540,224,'italic 700 52px '+SF,IV,'center',0);
+star(x,540,312,14,G);x.strokeStyle=G;x.lineWidth=6;x.beginPath();x.arc(540,560,226,0,7);x.stroke();x.save();x.beginPath();x.arc(540,560,210,0,7);x.clip();cover(x,d.img,330,350,420,420,.25);x.restore();
+let y=nm(d.name,540,806,900,80,IV,'center')+8;cap(U,540,y,'600 24px '+SN,G,'center',5);y+=52;pr(d.msg,540,y,860,1200-y,30,'#f1e6d0','center');
+x.fillStyle=GR;x.fillRect(0,1222,1080,128);x.fillStyle=G;x.fillRect(0,1222,1080,3);cap(C.sign,540,1258,'italic 700 32px '+SF,G,'center',0);cap(C.camp.toUpperCase(),540,1308,'500 18px '+SN,IV,'center',5)}
+else{x.fillStyle='#fbf7ef';x.fillRect(0,0,1080,1350);x.fillStyle=P;x.fillRect(0,0,18,1350);lg();
+cap(C.church,90,92,'600 22px '+SN,P,'left',6);cap(C.camp.toUpperCase(),90,130,'500 18px '+SN,DG,'left',4);
+cap('Thank',90,230,'italic 400 124px '+SF,P,'left',0);cap('you.',90,350,'italic 400 124px '+SF,P,'left',0);star(x,430,420,16,G);
+x.strokeStyle=G;x.lineWidth=3;x.strokeRect(624,174,390,540);x.save();rr(x,600,150,390,540,26);x.clip();cover(x,d.img,600,150,390,540,.25);x.restore();
+let y=nm(d.name,90,770,900,84,P,'left')+8;cap(U,90,y,'600 24px '+SN,DG,'left',5);y+=54;x.fillStyle=G;x.fillRect(90,y,80,3);y+=28;pr(d.msg,90,y,820,1195-y,31,'#3a2a2a','left');
+cap(C.greet,90,1235,'italic 700 44px '+SF,P,'left',0);cap(C.sign,90,1292,'500 21px '+SN,'#6b5a4a','left',1);star(x,1000,1265,18,G)}}
+function samplePhoto(){const c=document.createElement('canvas');c.width=600;c.height=800;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,600,800);g.addColorStop(0,'#c9a46a');g.addColorStop(1,'#6b3a3a');x.fillStyle=g;x.fillRect(0,0,600,800);
+x.fillStyle='#2c3e50';x.beginPath();x.ellipse(300,820,260,260,0,0,7);x.fill();x.fillStyle='#7a4b32';x.fillRect(260,430,80,90);x.fillStyle='#8d5a3b';x.beginPath();x.ellipse(300,320,115,140,0,0,7);x.fill();x.fillStyle='#1a1010';x.beginPath();x.ellipse(300,215,125,95,0,Math.PI,0);x.fill();return c.toDataURL()}
+// ---- navigation & user journey ----
+function show(v){document.querySelectorAll('.v').forEach(e=>e.classList.toggle('on',e.id==v));scrollTo(0,0);if(v=='form'){$('#nm').value=S.name;fillUnits();if(S.unit)$('#un').value=S.unit;setPv()}}
+function fillUnits(){const q=$('#q').value.toLowerCase(),u=$('#un');u.innerHTML='';C.depts.forEach(d=>{const ss=d.s.filter(s=>!q||(s+' '+d.n).toLowerCase().includes(q));if(!ss.length)return;const g=document.createElement('optgroup');g.label=d.n;ss.forEach(s=>{const o=document.createElement('option');o.value=d.n+'::'+s;o.textContent=s;g.appendChild(o)});u.appendChild(g)});if(!u.children.length)u.innerHTML='<option disabled>No matching unit found</option>'}
+function setPv(){$('#pv').style.display=S.photo?'flex':'none';$('#upz').style.display=S.photo?'none':'block';if(S.photo)$('#pi').src=S.photo}
+function rmPhoto(){S.photo=null;S.img=null;$('#fi').value='';setPv()}
+$('#q').oninput=fillUnits;
+$('#fi').onchange=e=>{const f=e.target.files[0];$('#e2').textContent='';if(!f)return;if(!/^image\/(jpeg|png|webp)$/.test(f.type)){$('#e2').textContent='Please choose a JPG, PNG or WEBP image.';return}if(f.size>8*1048576){$('#e2').textContent='That photo is larger than 8MB. Please choose a smaller one.';return}
+const r=new FileReader();r.onload=async()=>{try{S.img=await ld(r.result);S.photo=r.result;setPv()}catch(x){$('#e2').textContent='We could not read that image. Try another.'}};r.readAsDataURL(f)};
+async function go(){S.name=$('#nm').value.trim().replace(/\s+/g,' ');S.unit=$('#un').value;let ok=true;
+$('#e1').textContent=S.name.length<2?(ok=false,'Please enter your full name.'):'';$('#e2').textContent=S.img?'':(ok=false,'Please upload your photograph.');$('#e3').textContent=S.unit?'':(ok=false,'Please select your department or unit.');if(!ok)return;S.tpl=C.tpl;show('result');rend()}
+async function rend(){$('#pills').innerHTML=TN.map((n,i)=>`<button class="btn g s pill ${i==S.tpl?'on':''}" onclick="S.tpl=${i};rend()">${n}</button>`).join('');await draw($('#cv'),S.tpl,{name:S.name,unit:S.unit,msg:getMsg(S.unit,S.name),img:S.img})}
+const nextT=()=>{S.tpl=(S.tpl+1)%3;rend()};
+function again(){S={name:'',unit:'',img:null,photo:null,tpl:C.tpl};$('#fi').value='';$('#q').value='';show('form')}
+async function useSample(){SAMP=SAMP||samplePhoto();S={name:'Grace Adeyemi',unit:'Media Department::Graphic Design Team',photo:SAMP,img:await ld(SAMP),tpl:C.tpl};show('result');rend()}
+async function dl(){$('#e4').textContent='';const cv=$('#cv');const b=await new Promise(r=>cv.toBlob(r,'image/png'));const fn=(S.name||'card').replace(/[^\w]+/g,'-')+'-SLC-Christmas-Card.png';
+try{const d=typeof claude!=='undefined'?await claude.use('downloads'):null;if(d)await d.save({filename:fn,data:b});else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;a.click()}}catch(e){if(e&&e.code!='declined')$('#e4').textContent='Download could not start here. Right-click or long-press the card to save it.'}}
+// ---- admin ----
+const T=[['dash','Dashboard'],['dep','Departments'],['msg','Messages'],['tpl','Card Templates'],['set','Settings']];let MK='*';
+function adm(t){t=t||'dash';show('admin');$('#tabs').innerHTML=T.map(([k,n])=>`<button class="btn s ${k==t?'':'g'}" onclick="adm('${k}')">${n}</button>`).join('');const b=$('#ab');
+if(t=='dash'){const ns=C.depts.reduce((a,d)=>a+d.s.length,0),nm=Object.values(C.M).reduce((a,m)=>a+m.length,0);b.innerHTML=`<div class="grid">${[['Departments',C.depts.length],['Sub-units',ns],['Message templates',nm],['Card designs',3]].map(([l,v])=>`<div class="pan stat"><b>${v}</b>${l}</div>`).join('')}</div><p class="note">All data is stored in this browser (central config → easy to swap for Supabase later).</p><button class="btn g s" onclick="C=fresh();save();adm('dash')">Reset to defaults</button>`}
+if(t=='dep'){b.innerHTML=`<div class="pan"><div class="sr"><input type="text" id="nd" placeholder="New department name"><button class="btn s" onclick="addD()">Add</button></div></div>`+C.depts.map((d,i)=>`<div class="pan dp"><div class="sr"><input type="text" value="${esc(d.n)}" onchange="rnD(${i},this.value)"><button class="x" title="Remove department" onclick="delD(${i})">🗑</button></div>${d.s.map((s,j)=>`<div class="sr"><input type="text" value="${esc(s)}" onchange="rnS(${i},${j},this.value)"><select onchange="mvS(${i},${j},this.value)">${C.depts.map((e,k)=>`<option value="${k}" ${k==i?'selected':''}>${esc(e.n)}</option>`).join('')}</select><button class="x" onclick="delS(${i},${j})">×</button></div>`).join('')}<div class="sr"><input type="text" id="ns${i}" placeholder="Add sub-unit"><button class="btn g s" onclick="addS(${i})">Add</button></div></div>`).join('')}
+if(t=='msg'){const ks=['*'];C.depts.forEach(d=>{ks.push(d.n);d.s.forEach(s=>ks.push(d.n+'::'+s))});if(!ks.includes(MK))MK='*';const a=C.M[MK]||[];
+b.innerHTML=`<div class="two"><div class="pan"><label style="margin-top:0">ASSIGN TO</label><select onchange="MK=this.value;adm('msg')">${ks.map(k=>`<option value="${esc(k)}" ${k==MK?'selected':''}>${k=='*'?'Default (all units)':k.includes('::')?'   '+esc(k.split('::')[1]):esc(k)}</option>`).join('')}</select>
+${a.map((m,i)=>`<label>VARIATION ${i+1} <button class="x" onclick="dM(${i})">×</button></label><textarea rows="5" onchange="eM(${i},this.value)">${esc(m)}</textarea>`).join('')||'<p class="note">No message here: it falls back to its department, then the default.</p>'}<p><button class="btn s" onclick="aM()">+ Add variation</button></p></div><div class="pan"><label style="margin-top:0">PREVIEW</label><canvas id="pc"></canvas><p class="note">Previewed on the sample worker. Cards use predefined messages only.</p></div></div>`;pv(a[0]||getMsg(MK,'x'))}
+if(t=='tpl'){b.innerHTML=`<div class="g3">${TN.map((n,i)=>`<div class="pan"><canvas id="t${i}"></canvas><p><b>${n}</b></p><button class="btn s ${C.tpl==i?'':'g'}" onclick="C.tpl=${i};save();adm('tpl')">${C.tpl==i?'✓ Default':'Make default'}</button></div>`).join('')}</div><div class="pan" style="margin-top:16px"><label style="margin-top:0">CHURCH LOGO (shown top-left on cards)</label><input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onchange="logo(this.files[0])"> <button class="btn g s" onclick="C.logo=null;LOGO=null;save();adm('tpl')">Remove logo</button></div>`;TN.forEach((n,i)=>pv(null,'t'+i,i))}
+if(t=='set'){b.innerHTML=`<div class="pan fm">${[['church','Church name'],['camp','Campaign title'],['greet','Christmas greeting'],['sign','Pastoral sign-off']].map(([k,l])=>`<label>${l.toUpperCase()}</label><input type="text" value="${esc(C[k])}" onchange="C.${k}=this.value;save()">`).join('')}<label>BRANDING COLOURS (primary · accent)</label><input type="color" value="${C.c1}" onchange="C.c1=this.value;save()"> <input type="color" value="${C.c2}" onchange="C.c2=this.value;save()"><p class="note">Changes apply to every card instantly. Open Card Templates to preview.</p></div>`}}
+async function pv(m,id,t){SAMP=SAMP||samplePhoto();const im=await ld(SAMP);draw($('#'+(id||'pc')),t==null?C.tpl:t,{name:'Grace Adeyemi',unit:MK&&id?'Media Department::Graphic Design Team':MK,msg:m||getMsg('Media Department::Graphic Design Team','Grace Adeyemi'),img:im})}
+function logo(f){if(!f)return;const r=new FileReader();r.onload=async()=>{C.logo=r.result;LOGO=await ld(r.result);save();adm('tpl')};r.readAsDataURL(f)}
+const mig=(o,n)=>{for(const k of Object.keys(C.M)){if(k===o||k.startsWith(o+'::')){C.M[n+k.slice(o.length)]=C.M[k];delete C.M[k]}}};
+function rnD(i,v){v=v.trim();if(!v)return adm('dep');mig(C.depts[i].n,v);C.depts[i].n=v;save()}
+function rnS(i,j,v){v=v.trim();if(!v)return adm('dep');const d=C.depts[i].n;mig(d+'::'+C.depts[i].s[j],d+'::'+v);C.depts[i].s[j]=v;save()}
+function mvS(i,j,k){const s=C.depts[i].s.splice(j,1)[0];mig(C.depts[i].n+'::'+s,C.depts[k].n+'::'+s);C.depts[k].s.push(s);save();adm('dep')}
+function delS(i,j){const s=C.depts[i].s.splice(j,1)[0];delete C.M[C.depts[i].n+'::'+s];save();adm('dep')}
+function delD(i){const d=C.depts.splice(i,1)[0];Object.keys(C.M).forEach(k=>{if(k==d.n||k.startsWith(d.n+'::'))delete C.M[k]});save();adm('dep')}
+function addS(i){const v=$('#ns'+i).value.trim();if(v){C.depts[i].s.push(v);save();adm('dep')}}
+function addD(){const v=$('#nd').value.trim();if(v){C.depts.unshift({n:v,s:['General Team']});save();adm('dep')}}
+const eM=(i,v)=>{C.M[MK][i]=v;save();pv(v)},dM=i=>{C.M[MK].splice(i,1);save();adm('msg')},aM=()=>{(C.M[MK]=C.M[MK]||[]).push('Your service has not gone unnoticed. Thank you for all you give to this ministry. Merry Christmas!');save();adm('msg')};
+// ---- atmosphere ----
+$('#hEy').textContent=C.camp.toUpperCase();
+for(let i=0;i<14;i++){const f=document.createElement('span');f.className='flake';f.textContent='✦';f.style.left=Math.random()*100+'vw';f.style.animationDuration=12+Math.random()*14+'s';f.style.animationDelay=-Math.random()*20+'s';document.body.appendChild(f)}
+(async()=>{SAMP=samplePhoto();const im=await ld(SAMP);draw($('#hero'),0,{name:'Grace Adeyemi',unit:'Media Department::Graphic Design Team',msg:getMsg('Media Department::Graphic Design Team','Grace'),img:im})})();
+</script></body></html>
